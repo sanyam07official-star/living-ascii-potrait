@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Turn photos into colourful, interactive ASCII portraits.">
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Living ASCII Portrait home"><span class="brand-mark">Aa</span> living<span>ascii</span></a>
+      <span class="eyebrow">A PIXEL PLAYGROUND</span>
+    </header>
+    <section class="intro">
+      <p class="kicker">IMAGE → CHARACTER → MOTION</p>
+      <h1>Make your photos<br><span>come alive.</span></h1>
+      <p class="subhead">Turn any image into a living field of colourful characters. Move your cursor and watch the portrait react.</p>
+    </section>
+    <section class="workspace" aria-label="ASCII portrait workspace">
+      <div class="toolbar">
+        <label class="upload" for="imageInput">＋ Upload image</label>
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <label class="density-control" for="density">Character size <output id="densityValue">8</output>
+          <input id="density" type="range" min="5" max="18" value="8">
+        </label>
+        <button id="resetBtn" class="quiet" type="button">↺ Reset motion</button>
+        <button id="downloadBtn" class="download" type="button">↓ Download PNG</button>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="portrait" aria-label="Interactive ASCII portrait"></canvas>
+        <div class="empty-state" id="emptyState">
+          <div class="upload-icon">↥</div>
+          <strong>Your canvas is waiting</strong>
+          <span>Upload an image to create your portrait</span>
+          <button class="upload secondary" id="chooseBtn" type="button">Choose an image</button>
+        </div>
+      </div>
+      <div class="canvas-footer"><span><i class="live-dot"></i> LIVE CANVAS</span><span id="status">READY FOR AN IMAGE</span></div>
+    </section>
+    <footer><span>MADE OF PIXELS &amp; A LITTLE CHAOS</span><span>MOVE YOUR POINTER OVER THE CANVAS ↗</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
